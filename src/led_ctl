@@ -1,0 +1,85 @@
+#!/bin/sh
+# CLI Controller & Effect Demo for Futuristic Cyber-Aura & Full-Service LED Engine
+
+OVERRIDE_FILE="/tmp/led_stealth_override"
+STATE_FILE="/tmp/led_monitor_state"
+LOCK_FILE="/tmp/led_monitor_anim.lock"
+
+resolve_led() {
+    local c="$1"
+    if [ -d "/sys/class/leds/${c}:status" ]; then
+        echo "${c}:status"
+        return 0
+    fi
+    for d in /sys/class/leds/*"${c}"*; do
+        [ -d "$d" ] || continue
+        case "$(basename "$d")" in
+            phy*|mt76*|ath*) continue ;;
+            *) basename "$d"; return 0 ;;
+        esac
+    done
+    echo "${c}:status"
+}
+
+pause_daemon() {
+    /etc/init.d/led_monitor stop >/dev/null 2>&1
+    rm -f "$LOCK_FILE"
+}
+
+resume_daemon() {
+    /etc/init.d/led_monitor start >/dev/null 2>&1
+}
+
+case "$1" in
+    status)
+        if [ -f "$STATE_FILE" ]; then
+            cat "$STATE_FILE"
+        else
+            echo "No state file yet. Checking service:"
+            ps w | grep '[l]ed_monitor'
+        fi
+        echo "--- Hardware LEDs ---"
+        for c in red green blue; do
+            led="$(resolve_led "$c")"
+            if [ -d "/sys/class/leds/$led" ]; then
+                echo "  ${c} ($led): $(cat /sys/class/leds/${led}/trigger | grep -o '\[[^]]*\]') b=$(cat /sys/class/leds/${led}/brightness)"
+            fi
+        done
+        ;;
+    stealth)
+        case "$2" in
+            on)   echo "on" > "$OVERRIDE_FILE"; echo "Night Stealth FORCED ON" ;;
+            off)  echo "off" > "$OVERRIDE_FILE"; echo "Night Stealth FORCED OFF" ;;
+            auto) rm -f "$OVERRIDE_FILE"; echo "Night Stealth set to AUTO (23:00-05:00)" ;;
+            *)    echo "Usage: led_ctl stealth [on|off|auto]" ;;
+        esac
+        ;;
+    test)
+        [ -z "$2" ] && {
+            echo "Usage: led_ctl test <anim>"
+            echo "Anims: boot safe_ok heat_warn ram_warn crit_both sys_warn wifi_radio_down"
+            echo "       link_1000to10 link_1000to100 link_100to10 ap_backhaul_up ap_backhaul_down"
+            echo "       usb_disk_ok usb_disk_alert vpn_up vpn_down latency_warn ddns_ok ddns_fail ntp_warn"
+            echo "       newdev leftdev adguard_up adguard_down homelab_up homelab_down cctv_up cctv_down"
+            exit 1
+        }
+        pause_daemon
+        /usr/bin/led_monitor.sh --anim "$2"
+        resume_daemon
+        ;;
+    demo)
+        echo "Starting Full Futuristic Cyber-Aura & Safety LED Showcase..."
+        pause_daemon
+        for a in boot safe_ok heat_warn ram_warn crit_both sys_warn wifi_radio_down link_1000to10 link_1000to100 link_100to10 vpn_up vpn_down adguard_up adguard_down usb_disk_ok usb_disk_alert homelab_up homelab_down ap_backhaul_up ap_backhaul_down cctv_up cctv_down ddns_ok ddns_fail latency_warn ntp_warn newdev leftdev; do
+            echo "  -> $a"
+            /usr/bin/led_monitor.sh --anim "$a"
+            sleep 1
+        done
+        echo "Demo complete! Restoring live monitor..."
+        resume_daemon
+        ;;
+    *)
+        echo "Usage: led_ctl {status|demo|stealth [on|off|auto]|test <anim>}"
+        exit 1
+        ;;
+esac
