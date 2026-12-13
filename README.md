@@ -34,33 +34,96 @@ A lightweight, flash-safe (`0%` continuous NAND writes), collision-free **7-colo
 
 ---
 
-## Installation
+## Before You Start (No Coding Needed!)
 
-### Method 1: One-Line Install Directly on the Router (SSH)
-SSH into your OpenWrt router (`ssh root@192.168.1.1`) and run:
+Make sure these 3 things are ready:
+1. Your router is already running **OpenWrt** and is reachable from your PC (over Wi-Fi or Ethernet, typically at `192.168.1.1`).
+2. You know your OpenWrt **`root` password** (if you never set one, leave it blank and just press **Enter**).
+3. Your router (or PC, for Method 1) has an active internet connection so `ethtool` (~96 KiB) and the script files can be fetched.
+
+---
+
+## Installation (Pick Any 1 Method Below)
+
+### Method 1: Easiest — 1-Click Python Installer (Windows / Mac / Linux, No Coding Needed)
+
+You only need **one file** — no `git` and no extra Python libraries (`pip`) required.
+
+1. **Check Python 3 & SSH on your PC:**
+   - **Windows 10/11:** OpenSSH (`ssh`/`scp`) is built in. If Python 3 isn't installed yet, open **PowerShell** and run:
+     ```powershell
+     winget install Python.Python.3.12
+     ```
+     *(After installing, close PowerShell and open a new window.)*
+   - **macOS / Linux:** Both `python3` and `ssh` are already built in (or install Python from https://www.python.org).
+2. **Download the 1-click installer:**
+   - Click [**jidu_led_installer.py**](https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futuristic-led/main/jidu_led_installer.py), press **`Ctrl + S`** (or right-click the link → **Save link as...**), and save it as `jidu_led_installer.py` (for example in your `Downloads` folder).
+3. **Run it:**
+   - **Windows:** Double-click `jidu_led_installer.py` — or open PowerShell in `Downloads` and type:
+     ```powershell
+     py jidu_led_installer.py
+     ```
+   - **macOS / Linux:**
+     ```sh
+     python3 jidu_led_installer.py
+     ```
+4. **Follow the 3 prompts on screen:**
+   - **Router IP:** Press **Enter** to accept the auto-detected IP (or type your router IP like `192.168.1.1`).
+   - **Root password:** Type your OpenWrt admin/root password and press **Enter** *(note: characters stay invisible while typing for security; if no password is set, just press **Enter**)*.
+   - **Choose an action:** Type **`1`** (or just press **Enter**) to **Install / Update Futuristic LED Suite**.
+5. **Done!** Within ~5 seconds your router LED will sweep **Blue → Cyan → White → Purple → Green** and print live status. You can double-click `jidu_led_installer.py` again anytime to check **2) Status**, play **3) Full Demo**, or **4) Uninstall**.
+
+<details>
+<summary>Optional: Silent 1-command flags for Method 1</summary>
 
 ```sh
-sh -c "$(wget -qO- https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futuristic-led/main/install.sh)"
+python3 jidu_led_installer.py --host 192.168.1.1 --password YOUR_PW -y
+python3 jidu_led_installer.py --host 192.168.1.1 --status
+python3 jidu_led_installer.py --host 192.168.1.1 --demo
+python3 jidu_led_installer.py --host 192.168.1.1 --uninstall
 ```
-*(Works with `curl -fsSL` or `uclient-fetch` as well; automatically detects `apk` on OpenWrt `25.12+`/SNAPSHOT or `opkg` on `24.10`/older, installs tiny `ethtool`, sets up `/etc/init.d/led_monitor`, preserves files in `/etc/sysupgrade.conf`, and starts immediately.)*
+</details>
 
-### Method 2: 1-Click Standalone Python Installer (Windows / macOS / Linux PC)
-Download just [**jidu_led_installer.py**](https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futuristic-led/main/jidu_led_installer.py) (no `git clone` or `pip install` needed — uses Python standard library + OpenSSH) and double-click it, or run:
+---
 
-```sh
-python3 jidu_led_installer.py
-```
-*(Auto-detects your router gateway, fetches the latest scripts from GitHub, installs/updates everything cleanly, or lets you check `status`, run `demo`, or `uninstall` in one click. CLI flags `--host`, `--password`, `--status`, `--demo`, `--uninstall`, and `-y` are also supported.)*
+### Method 2: 1-Line Copy-Paste Inside Router SSH (No Python Needed)
 
-### Method 3: Deploy From Cloned Repo
-```sh
-git clone https://github.com/kr1sh-0x/jidu-openwrt-futuristic-led.git
-cd jidu-openwrt-futuristic-led
-python3 scripts/redeploy_led.py 192.168.1.1
-```
+If you don't want to install Python on your PC:
 
-### Method 4: Offline Manual Install
-Copy `src/led_monitor.sh` -> `/usr/bin/led_monitor.sh`, `src/led_ctl` -> `/usr/bin/led_ctl`, `config/led_futuristic.conf` -> `/etc/led_futuristic.conf`, and run `sh install.sh` inside the copied directory.
+1. Open **Windows Terminal / PowerShell** (or Terminal on Mac/Linux, or **PuTTY** on Windows).
+2. Connect to your router:
+   ```sh
+   ssh root@192.168.1.1
+   ```
+   *(If asked `Are you sure you want to continue connecting (yes/no)?`, type **`yes`** and press **Enter**. Then enter your root password.)*
+3. Copy and paste this **single line** and press **Enter**:
+   ```sh
+   sh -c "$(wget -qO- https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futuristic-led/main/install.sh)"
+   ```
+   *(If your build uses `curl` or `uclient-fetch` instead of `wget`, run one of these:)*
+   ```sh
+   sh -c "$(curl -fsSL https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futuristic-led/main/install.sh)"
+   ```
+   ```sh
+   sh -c "$(uclient-fetch -qO- https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futuristic-led/main/install.sh)"
+   ```
+4. Wait ~5 seconds. The installer automatically picks `apk` (OpenWrt `25.12+` / SNAPSHOT) or `opkg` (`24.10` / older), installs tiny `ethtool`, enables `/etc/init.d/led_monitor`, adds files to `/etc/sysupgrade.conf`, starts the LED engine, and prints `led_ctl status`.
+
+---
+
+### Method 3: Download Full ZIP / Git Clone (Great If Your Router Has No Internet Yet)
+
+1. At the top of this GitHub page, click the green **`<> Code`** button → **`Download ZIP`**, and extract the ZIP folder (or run `git clone https://github.com/kr1sh-0x/jidu-openwrt-futuristic-led.git`).
+2. **Easiest way from the extracted folder:** Double-click **`jidu_led_installer.py`** inside the folder (or run `python3 scripts/redeploy_led.py 192.168.1.1`). Because the files are already inside the folder, **neither the PC nor the router needs internet** to push them!
+3. **Manual WinSCP / `scp` way (no Python):**
+   - Upload `src/led_monitor.sh`, `src/led_ctl`, `config/led_futuristic.conf`, and `install.sh` (keeping folder layout `src/`, `config/`, `install.sh`) into `/tmp/led_pkg/` on the router using **WinSCP** (SCP mode) or:
+     ```sh
+     scp -O -r config src install.sh root@192.168.1.1:/tmp/led_pkg/
+     ```
+   - Then run via SSH:
+     ```sh
+     sh /tmp/led_pkg/install.sh && rm -rf /tmp/led_pkg
+     ```
 
 ---
 
@@ -129,12 +192,43 @@ led_ctl test safe_ok            # Test any individual animation
 led_ctl stealth on|off|auto     # Override or restore automatic 23:00-05:00 Night Stealth
 ```
 
-Edit `/etc/led_futuristic.conf` to customize thresholds, schedule hours, or optional explicit IP/MAC targets, then run `/etc/init.d/led_monitor restart`.
+## Customizing Settings & Monitoring Devices (No Coding Required)
+
+Open `/etc/led_futuristic.conf` on your router (`vi /etc/led_futuristic.conf` or edit with **WinSCP**), adjust any option, then apply changes:
+```sh
+/etc/init.d/led_monitor restart
+```
+
+Common things you can customize in plain text:
+```sh
+NIGHT_START=23                          # Night Stealth start hour (23 = 11:00 PM)
+NIGHT_END=5                             # Night Stealth end hour (5 = 5:00 AM)
+TEMP_WARN_C=75                          # Overheat alert threshold in Celsius
+RAM_WARN_PCT=80                         # High RAM alert threshold (%)
+CCTV_TARGETS="192.168.1.101"            # Optional: pin specific CCTV camera IP or MAC
+ADGUARD_TARGETS="192.168.1.50:3000"     # Optional: pin external AdGuard Home IP:port
+HOMELAB_TARGETS="192.168.1.60"          # Optional: pin Proxmox / NAS / Homelab IP
+MIN_PORT_SPEEDS="wan:1000"              # Optional: always require 1000M on WAN port
+```
+*(Note: Local **AdGuard Home**, **VPN** (`wg*`/`tun*`/`tailscale`/`zerotier`), **USB drives**, **DDNS**, **Dumb AP backhaul**, and DHCP devices named `cam`/`cctv`/`nvr`/`hikvision`/`tapo`/`homelab`/`proxmox`/`truenas`/`adguard` are detected automatically—no editing needed!)*
+
+---
+
+## Troubleshooting & FAQ
+
+- **Windows says `python was not found`:** Use `py jidu_led_installer.py` in PowerShell, or turn off Microsoft Store `python.exe` aliases in **Settings → Apps → Advanced app settings → App execution aliases**.
+- **SSH warns `REMOTE HOST IDENTIFICATION HAS CHANGED`:** Run `ssh-keygen -R 192.168.1.1` in PowerShell/Terminal (use your actual router IP) and retry.
+- **LEDs stayed ON after 11:00 PM (`23:00`):** Night Stealth intentionally waits for NTP internet clock sync (`NIGHT_REQUIRE_NTP=1`) so offline routers don't turn dark at boot. Run `led_ctl status` (`NIGHT=1` when active) or test manually with `led_ctl stealth on` / `led_ctl stealth auto`.
+- **Will upgrading OpenWrt (`sysupgrade`) erase this?** No — `install.sh` automatically registers all 5 LED files inside `/etc/sysupgrade.conf` so your configuration survives firmware upgrades.
+- **Check live logs anytime:** Run `logread -e led_monitor` over SSH.
 
 ---
 
 ## Uninstall
 
+**Via 1-Click Python file:** Run `jidu_led_installer.py` and select **`4) Uninstall & restore stock LEDs`** (or `--uninstall`).
+
+**Or via 1-line SSH command on the router:**
 ```sh
 sh -c "$(wget -qO- https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futuristic-led/main/uninstall.sh)"
 ```
