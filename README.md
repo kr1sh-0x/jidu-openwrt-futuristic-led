@@ -2,6 +2,9 @@
 
 A lightweight, flash-safe (`0%` continuous NAND writes), collision-free **7-color RGB LED monitor** and CLI controller (`led_ctl`) built for **Reliance JioRouter / AirFiber AX6000 (`JIDU`)** routers running OpenWrt (`6101`, `6j01`, `6j11`, `6801`) — or any OpenWrt router with `red` / `green` / `blue` status LEDs.
 
+> [!WARNING]
+> **Educational & Research Purpose Only:** Use this repository strictly for educational purposes and only on hardware you personally own or have explicit permission to modify. Provided **"AS IS"** with no warranty or liability — see [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE).
+
 ---
 
 ## Key Features
@@ -129,3 +132,10 @@ Edit `/etc/led_futuristic.conf` to customize thresholds, schedule hours, or opti
 ```sh
 sh -c "$(wget -qO- https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futuristic-led/main/uninstall.sh)"
 ```
+
+---
+
+## Copyright, License & Disclaimer
+
+- **Copyright:** `Copyright (c) 2026 kr1sh-0x` — Licensed under the [MIT License](LICENSE). Any fork or redistribution must retain the copyright notice and license terms.
+- **Educational Purpose Only:** This project is created solely for educational, hobbyist, and personal research purposes. You assume all responsibility for modifying your own device. See [DISCLAIMER.md](DISCLAIMER.md) for full terms and non-affiliation notice.
