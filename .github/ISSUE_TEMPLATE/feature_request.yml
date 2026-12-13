@@ -1,0 +1,12 @@
+name: Feature or Model Request
+description: Suggest a new LED behavior, service check, or router model
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe your idea or router model
+      placeholder: What service, LED behavior, or router `/sys/class/leds/` layout would you like supported?
+    validations:
+      required: true

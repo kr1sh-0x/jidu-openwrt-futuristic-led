@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security & Privacy Policy
+    url: https://github.com/kr1sh-0x/jidu-openwrt-futuristic-led/blob/main/SECURITY.md
+    about: Read our no-telemetry / read-only monitoring policy

@@ -224,6 +224,17 @@ MIN_PORT_SPEEDS="wan:1000"              # Optional: always require 1000M on WAN 
 
 ---
 
+## Report a Bug / Request a Feature
+
+Found an issue on your router or want support for a new router/service?
+- **Report a Bug / Issue:** [Open a Bug Report](https://github.com/kr1sh-0x/jidu-openwrt-futuristic-led/issues/new?template=bug_report.yml)
+- **Request a Feature / New Model:** [Open a Feature Request](https://github.com/kr1sh-0x/jidu-openwrt-futuristic-led/issues/new?template=feature_request.yml)
+- **All Issues:** https://github.com/kr1sh-0x/jidu-openwrt-futuristic-led/issues
+
+*(When reporting an issue, please include your router model, OpenWrt version, `led_ctl status` output, and `logread -e led_monitor`.)*
+
+---
+
 ## Uninstall
 
 **Via 1-Click Python file:** Run `jidu_led_installer.py` and select **`4) Uninstall & restore stock LEDs`** (or `--uninstall`).

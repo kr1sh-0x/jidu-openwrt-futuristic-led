@@ -28,14 +28,14 @@ fi
 
 fetch_file() {
     local rel="$1" dst="$2"
-    if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/$rel" ]; then
+    if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/install.sh" ] && [ -f "$SCRIPT_DIR/$rel" ]; then
         cp -f "$SCRIPT_DIR/$rel" "$dst"
     elif command -v wget >/dev/null 2>&1; then
-        wget -qO "$dst" "$REPO_RAW/$rel"
+        wget -qO "$dst" "$REPO_RAW/$rel" || { echo "[-] Download failed ($rel). Check router internet or use Method 3 (Offline ZIP)."; exit 1; }
     elif command -v uclient-fetch >/dev/null 2>&1; then
-        uclient-fetch -qO "$dst" "$REPO_RAW/$rel"
+        uclient-fetch -qO "$dst" "$REPO_RAW/$rel" || { echo "[-] Download failed ($rel). Check router internet or use Method 3 (Offline ZIP)."; exit 1; }
     elif command -v curl >/dev/null 2>&1; then
-        curl -fsSL "$REPO_RAW/$rel" -o "$dst"
+        curl -fsSL "$REPO_RAW/$rel" -o "$dst" || { echo "[-] Download failed ($rel). Check router internet or use Method 3 (Offline ZIP)."; exit 1; }
     else
         echo "[-] No wget, uclient-fetch, or curl found to download $rel"
         exit 1

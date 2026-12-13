@@ -1,0 +1,59 @@
+name: Bug Report
+description: Report a problem with installation, LED colors, sensors, or a router model
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! Please fill in the details below so we can reproduce and fix it quickly.
+  - type: dropdown
+    id: model
+    attributes:
+      label: Router Model
+      options:
+        - JIDU6101
+        - JIDU6201
+        - JIDU6401
+        - JIDU6601
+        - JIDU6701
+        - JIDU6801
+        - JIDU6111
+        - JIDU6411
+        - JIDU6611
+        - JIDU6711
+        - JIDU6811
+        - JIDU6911
+        - Other OpenWrt Router
+    validations:
+      required: true
+  - type: input
+    id: openwrt_version
+    attributes:
+      label: OpenWrt Version
+      placeholder: e.g. OpenWrt 25.12.6 or SNAPSHOT (Kernel 6.18.60)
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: Installation Method Used
+      options:
+        - Method 1 (jidu_led_installer.py)
+        - Method 2 (One-line wget/curl install.sh)
+        - Method 3 (Offline ZIP / WinSCP / redeploy_led.py)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Problem
+      placeholder: What happened vs what you expected?
+    validations:
+      required: true
+  - type: textarea
+    id: status_output
+    attributes:
+      label: Output of `led_ctl status` & `logread -e led_monitor` (optional)
+      description: Never include your passwords or private WAN IP/PPPoE credentials.
+      render: shell

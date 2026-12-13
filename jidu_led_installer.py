@@ -71,11 +71,8 @@ def make_ssh_env(password: str):
     return env, askpass
 
 
-def ssh_opts(password: str):
-    opts = ["-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=8"]
-    if not password:
-        opts.extend(["-o", "BatchMode=yes"])
-    return opts
+def ssh_opts():
+    return ["-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=8"]
 
 
 def load_file_bytes(rel_path: str) -> bytes:
@@ -91,7 +88,7 @@ def load_file_bytes(rel_path: str) -> bytes:
 
 def run_ssh(host: str, cmd: str, env: dict, password: str) -> str:
     res = subprocess.run(
-        ["ssh", *ssh_opts(password), f"root@{host}", cmd],
+        ["ssh", *ssh_opts(), f"root@{host}", cmd],
         env=env,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -109,7 +106,7 @@ def scp_bytes(host: str, data: bytes, remote_path: str, env: dict, password: str
         with open(tmp_path, "wb") as fp:
             fp.write(data)
         res = subprocess.run(
-            ["scp", "-O", *ssh_opts(password), tmp_path, f"root@{host}:{remote_path}"],
+            ["scp", "-O", *ssh_opts(), tmp_path, f"root@{host}:{remote_path}"],
             env=env,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
@@ -148,6 +145,8 @@ def do_uninstall(host: str, env: dict, password: str) -> None:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="1-Click JIDU OpenWrt Futuristic LED Installer")
     parser.add_argument("--host", help="Router IP address (auto-detected if omitted)")
     parser.add_argument("--password", help="Router root password (leave empty if none)")
