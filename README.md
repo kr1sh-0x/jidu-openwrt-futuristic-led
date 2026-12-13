@@ -246,6 +246,18 @@ sh -c "$(wget -qO- https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futur
 
 ---
 
+## Support / Donate
+
+If this project made your JIDU / OpenWrt setup cleaner and more useful, consider supporting future development (completely optional!):
+
+* **UPI (India):**
+  ```text
+  playbox@axl
+  ```
+  *(Works with GPay, PhonePe, Paytm, BHIM, or any UPI app.)*
+
+---
+
 ## Copyright, License & Disclaimer
 
 - **Copyright:** `Copyright (c) 2026 kr1sh-0x` — Licensed under the [MIT License](LICENSE). Any fork or redistribution must retain the copyright notice and license terms.
