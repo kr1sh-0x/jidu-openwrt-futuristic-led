@@ -44,16 +44,22 @@ sh -c "$(wget -qO- https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futur
 ```
 *(Works with `curl -fsSL` or `uclient-fetch` as well; automatically detects `apk` on OpenWrt `25.12+`/SNAPSHOT or `opkg` on `24.10`/older, installs tiny `ethtool`, sets up `/etc/init.d/led_monitor`, preserves files in `/etc/sysupgrade.conf`, and starts immediately.)*
 
-### Method 2: Deploy From Windows / Linux / macOS PC
-Clone this repository and push over SSH/SCP:
+### Method 2: 1-Click Standalone Python Installer (Windows / macOS / Linux PC)
+Download just [**jidu_led_installer.py**](https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futuristic-led/main/jidu_led_installer.py) (no `git clone` or `pip install` needed — uses Python standard library + OpenSSH) and double-click it, or run:
 
+```sh
+python3 jidu_led_installer.py
+```
+*(Auto-detects your router gateway, fetches the latest scripts from GitHub, installs/updates everything cleanly, or lets you check `status`, run `demo`, or `uninstall` in one click. CLI flags `--host`, `--password`, `--status`, `--demo`, `--uninstall`, and `-y` are also supported.)*
+
+### Method 3: Deploy From Cloned Repo
 ```sh
 git clone https://github.com/kr1sh-0x/jidu-openwrt-futuristic-led.git
 cd jidu-openwrt-futuristic-led
 python3 scripts/redeploy_led.py 192.168.1.1
 ```
 
-### Method 3: Offline Manual Install
+### Method 4: Offline Manual Install
 Copy `src/led_monitor.sh` -> `/usr/bin/led_monitor.sh`, `src/led_ctl` -> `/usr/bin/led_ctl`, `config/led_futuristic.conf` -> `/etc/led_futuristic.conf`, and run `sh install.sh` inside the copied directory.
 
 ---
