@@ -248,13 +248,16 @@ sh -c "$(wget -qO- https://raw.githubusercontent.com/kr1sh-0x/jidu-openwrt-futur
 
 ## Support / Donate
 
-If this project made your JIDU / OpenWrt setup cleaner and more useful, consider supporting future development (completely optional!):
+This project is **100% free and open-source** under the MIT License. If it helped make your JIDU / OpenWrt setup cleaner and you would like to leave an optional appreciation tip:
 
+* **Buy Me a Coffee:** https://buymeacoffee.com/kr1sh0x
 * **UPI (India):**
   ```text
   playbox@axl
   ```
   *(Works with GPay, PhonePe, Paytm, BHIM, or any UPI app.)*
+
+> **Voluntary Tip Notice:** All software here is free without payment. Any donation via Buy Me a Coffee or UPI is strictly a **voluntary, non-refundable gift/tip**—not a purchase of software, warranty, paid support, or service obligation. See [DISCLAIMER.md](DISCLAIMER.md).
 
 ---
 
