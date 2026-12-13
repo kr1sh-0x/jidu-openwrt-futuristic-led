@@ -1,4 +1,4 @@
-# JIDU AX6000 Futuristic Cyber-Aura & Device Safety LED Engine for OpenWrt
+# JIDU Router Futuristic RGB LED Indicator (OpenWrt)
 
 [![OpenWrt](https://img.shields.io/badge/OpenWrt-23.05%20%7C%2024.10%20%7C%2025.12%2B%20%7C%20SNAPSHOT-00B5E2?logo=openwrt&logoColor=white)](https://openwrt.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -6,30 +6,34 @@
 [![GitHub Stars](https://img.shields.io/github/stars/kr1sh-0x/jidu-openwrt-futuristic-led?style=social)](https://github.com/kr1sh-0x/jidu-openwrt-futuristic-led/stargazers)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-kr1sh0x-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/kr1sh0x)
 
-A lightweight, flash-safe (`0%` continuous NAND writes), collision-free **7-color RGB LED monitor** and CLI controller (`led_ctl`) built for **Reliance JioRouter / AirFiber AX6000 (`JIDU`)** routers running OpenWrt (`6101`, `6j01`, `6j11`, `6801`) — or any OpenWrt router with `red` / `green` / `blue` status LEDs.
+**Turn your JioRouter AX6000 (`JIDU`) light into a smart, futuristic 7-color mixed RGB LED indicator on OpenWrt!**
+
+Instead of a boring single-color light, your router blends its Red, Green, and Blue LEDs into **smooth futuristic RGB animations and mixed color patterns** (`Green`, `Blue`, `Red`, `Amber/Yellow`, `Cyan`, `Purple/Pink`, `White`, and `Off`) so you can see everything your router is doing **at a glance**:
+
+- **Internet & Speed Colors:** **Green** when internet is normal, **Neon Cyan** on heavy downloads, **Neon Purple/Pink** on heavy uploads, **Blue** on mobile USB tethering, **Violet** on mobile Wi-Fi hotspot, and **Red** when internet drops or the cable is unplugged.
+- **Router Safety Alerts:** Pulses a calm **Green → Cyan → White** heartbeat every `30s` when temperature & RAM are safe, and flashes clear **Red / Amber / Purple** alerts every `3s` if your router is overheating (`75°C+`), running low on RAM (`80%+`), or a Gigabit Ethernet cable slows down.
+- **Cool Event Ripples & Night Mode:** Plays futuristic color waves whenever a device connects or leaves, checks AdGuard/Homelab/CCTV/VPN automatically (only when set up), and turns **completely OFF at night (`11 PM – 5 AM`)** so it never disturbs your sleep.
+
+Works on **all JIDU OpenWrt routers** (`6101`, `6201`, `6401`, `6601`, `6701`, `6801`, `6111`, `6411`, `6611`, `6711`, `6811`, `6911`) as well as any OpenWrt router with Red/Green/Blue status LEDs.
 
 > [!TIP]
-> **Like this project?** If it works cleanly on your router, consider clicking **Star ⭐** at the top right so more JIDU & OpenWrt users can discover it!
+> **Like this project?** If these futuristic LED animations look cool on your router, please click **Star ⭐** at the top right so more JIDU & OpenWrt users can find it!
 
 > [!WARNING]
 > **Educational & Research Purpose Only:** Use this repository strictly for educational purposes and only on hardware you personally own or have explicit permission to modify. Provided **"AS IS"** with no warranty or liability — see [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE).
 
 ---
 
-## Key Features
+## Key Features (Under the Hood)
 
-- **7-Color Futuristic Cyber-Aura:** Uses hardware combinations of `red`, `green`, and `blue` status LEDs (`Red`, `Green`, `Blue`, `Amber`, `Cyan`, `Purple/Pink`, `White`, `Off`).
-- **Route & Traffic Awareness:** Instant visual distinction between **Ethernet/PPPoE WAN**, **Heavy Download/Upload/Duplex**, **USB Tethering (`usb0`)**, **Mobile Wi-Fi Hotspot Client (`wwan`)**, **PPPoE Session Down**, **No Internet**, and **WAN Cable Unplugged**.
-- **Active Device Safety Guard (`3s` Danger / `30s` Safe Heartbeat):**
-  - Continuously monitors **CPU & Wi-Fi thermal sensors**, **RAM pressure**, **CPU load**, and **`/overlay` flash usage**.
-  - Pulses a brief **"System Safe"** aura every **`30s`** when everything is healthy, and alerts **every `3s`** with distinct fault colors if overheating (`>= 75°C`), low on RAM (`>= 80%`), or overloaded.
-- **Peer-Aware Ethernet Speed-Drop Detection (`ethtool`):**
-  - Reads each peer's advertised capabilities (`Link partner advertised link modes`) on `wan` and `lan1`–`lan4` so **100 Mbps-only devices do NOT trigger false warnings at `100M`**, while alerting immediately with distinct colors on **`1000M → 10M`**, **`1000M → 100M`**, and **`100M → 10M`** drops.
-- **Silent Auto-Activated Service & Device Hooks (`NOT_SETUP` until installed/connected):**
-  - Automatically activates timed LED checks **only once actually set up** on the router or LAN: **VPN** (`2.5 min`), **AdGuard Home** (`3 min`), **USB Storage** (`3.5 min`), **Homelab** (`4 min`), **AP Backhaul** (`4.5 min`), **CCTV / NVR** (`5 min`), **DDNS** (`6 min`), plus **Wi-Fi Radio/DFS drop (`9s`)**, **High Ping/Packet Loss (`29s`)**, and **NTP Unsynced (`43s`)**.
-- **Collision-Free Scheduler (`MIN_EVENT_GAP_S=4`s):** Staggered timer phases and a strict 4-second slot spacing ensure no two animations ever overlap or cut each other off.
-- **Night Stealth (`23:00–05:00`):** Turns all LEDs completely OFF overnight (gated on NTP time verification so no-RTC offline reboots never go dark accidentally), with an optional `120 ms` safety emergency blip only during critical overheat/RAM overload.
-- **Hardware & Flash Safe:** All runtime state, lock files, port peaks, and logs stay in RAM (`/tmp` `tmpfs`). Tested on OpenWrt `25.12.6` (`MT7986A`): `~1.6 MB` RAM, `~0–1%` CPU, `97%` CPU idle, zero LED lifespan wear.
+- **7-Color Mixed RGB Animations:** Blends hardware `red`, `green`, and `blue` status LEDs smoothly with zero flicker conflicts.
+- **Route & Traffic Awareness:** Shows different colors for Ethernet/PPPoE WAN, Heavy Download/Upload/Duplex (`>= 500 KB/s`), USB Tethering (`usb0`), Mobile Wi-Fi Hotspot (`wwan`), PPPoE down, No Internet, and Unplugged WAN.
+- **Device Health & Safety Guard (`3s` Alert / `30s` Safe Pulse):** Watches CPU & Wi-Fi temperatures, RAM usage, CPU load, and flash storage.
+- **Smart Ethernet Cable Speed Check (`ethtool`):** Checks what max speed each plugged-in device actually supports so normal `100 Mbps` devices never cause false alarms, while warning immediately if a `1000 Mbps` device drops to `100M`/`10M` or a `100M` device drops to `10M`.
+- **Auto-Activated Add-On Timers (Silent Until Set Up):** Checks **VPN** (`2.5 min`), **AdGuard Home** (`3 min`), **USB Drive** (`3.5 min`), **Homelab** (`4 min`), **AP Backhaul** (`4.5 min`), **CCTV** (`5 min`), **DDNS** (`6 min`), plus **Wi-Fi radio** (`9s`), **high ping/packet loss** (`29s`), and **clock sync** (`43s`).
+- **No Overlapping Animations:** Uses a 4-second spacing queue so two LED notifications never clash at the same second.
+- **Auto Night Off (`11 PM – 5 AM`):** Keeps all LEDs off overnight after your router syncs real internet time (with an optional tiny emergency blip only if overheating or RAM overload happens).
+- **Safe for Router Hardware & Flash:** Uses only RAM (`/tmp`), `~1.6 MB` memory, `~0–1%` CPU (`97%` idle), and zero continuous flash writes.
 
 ---
 
