@@ -1,6 +1,15 @@
 # JIDU AX6000 Futuristic Cyber-Aura & Device Safety LED Engine for OpenWrt
 
+[![OpenWrt](https://img.shields.io/badge/OpenWrt-23.05%20%7C%2024.10%20%7C%2025.12%2B%20%7C%20SNAPSHOT-00B5E2?logo=openwrt&logoColor=white)](https://openwrt.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/kr1sh-0x/jidu-openwrt-futuristic-led?label=Release)](https://github.com/kr1sh-0x/jidu-openwrt-futuristic-led/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/kr1sh-0x/jidu-openwrt-futuristic-led?style=social)](https://github.com/kr1sh-0x/jidu-openwrt-futuristic-led/stargazers)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-kr1sh0x-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/kr1sh0x)
+
 A lightweight, flash-safe (`0%` continuous NAND writes), collision-free **7-color RGB LED monitor** and CLI controller (`led_ctl`) built for **Reliance JioRouter / AirFiber AX6000 (`JIDU`)** routers running OpenWrt (`6101`, `6j01`, `6j11`, `6801`) — or any OpenWrt router with `red` / `green` / `blue` status LEDs.
+
+> [!TIP]
+> **Like this project?** If it works cleanly on your router, consider clicking **Star ⭐** at the top right so more JIDU & OpenWrt users can discover it!
 
 > [!WARNING]
 > **Educational & Research Purpose Only:** Use this repository strictly for educational purposes and only on hardware you personally own or have explicit permission to modify. Provided **"AS IS"** with no warranty or liability — see [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE).
