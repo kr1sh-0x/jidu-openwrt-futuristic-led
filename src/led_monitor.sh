@@ -65,6 +65,8 @@ USB_DISK_INTERVAL=210
 USB_DISK_ALERT_INTERVAL=19
 DDNS_INTERVAL=360
 DDNS_ALERT_INTERVAL=37
+GUEST_CHECK_INTERVAL=61
+GUEST_COUNT=0
 
 BOOT_SWEEP=1
 
@@ -369,6 +371,10 @@ play_anim() {
         cctv_down)
             # 5m / Instant CCTV Offline: Red <-> Purple
             for i in 1 2 3 4; do set_color red; msleep 150; set_color purple; msleep 150; done
+            ;;
+        guest_active)
+            # ~1m (61s prime) Guest Connected: Solid Purple for 1 full second
+            set_color purple; msleep 1000
             ;;
     esac
     rm -f "$LOCK_FILE"
@@ -785,7 +791,17 @@ check_target_list() {
                 ;;
             *:*)
                 local host="${t%%:*}" port="${t##*:}"
-                nc -z -w 2 "$host" "$port" >/dev/null 2>&1 || return 1
+                if [ "$host" = "127.0.0.1" ] || [ "$host" = "::1" ] || [ "$host" = "localhost" ]; then
+                    local hexp
+                    hexp="$(printf '%04X' "$port" 2>/dev/null)"
+                    [ -n "$hexp" ] && grep -qiE ":${hexp}[[:space:]]+[0-9A-Fa-f:]+[[:space:]]+0A[[:space:]]" /proc/net/tcp /proc/net/tcp6 2>/dev/null && continue
+                fi
+                case "$port" in
+                    53|5353|5354)
+                        nslookup -port="$port" localhost "$host" >/dev/null 2>&1 && continue
+                        ;;
+                esac
+                (echo "" | nc "$host" "$port" >/dev/null 2>&1) || nc -z -w 2 "$host" "$port" >/dev/null 2>&1 || return 1
                 ;;
             *)
                 ping -c 1 -W 1 "$t" >/dev/null 2>&1 || return 1
@@ -892,6 +908,8 @@ check_vpn_online() {
         if [ "$up" = "true" ]; then
             ok=1
         elif [ -d "/sys/class/net/$ifc" ] && ip link show "$ifc" 2>/dev/null | grep -qE "<[^>]*,UP[,>]"; then
+            ok=1
+        elif [ -d "/sys/class/net/${ifc}_b" ] && ip link show "${ifc}_b" 2>/dev/null | grep -qE "<[^>]*,UP[,>]"; then
             ok=1
         else
             return 1
@@ -1042,6 +1060,15 @@ apply_ambient_state() {
     FORCE_LED_REFRESH=0
 }
 
+get_guest_clients_count() {
+    local iface cnt=0 c=0
+    for iface in $(iw dev 2>/dev/null | awk '/Interface /{i=$2} tolower($0) ~ /ssid .*guest/{print i}'); do
+        c="$(iw dev "$iface" station dump 2>/dev/null | grep -c '^Station ')"
+        cnt=$((cnt + ${c:-0}))
+    done
+    echo "$cnt"
+}
+
 write_status() {
     local a_txt="NOT_SETUP" h_txt="NOT_SETUP" c_txt="NOT_SETUP" v_txt="NOT_SETUP" u_txt="NOT_SETUP" ap_txt="NOT_SETUP" d_txt="NOT_SETUP"
     [ "$ADGUARD_ENABLED" -eq 1 ] && { [ "$ADGUARD_STATE" -eq 1 ] && a_txt="LIVE" || a_txt="OFFLINE"; }
@@ -1076,6 +1103,7 @@ AP_BACKHAUL=$ap_txt
 DDNS=$d_txt
 NIGHT=$(is_night_time && echo 1 || echo 0)
 DEVICES_COUNT=$(echo "$KNOWN_MACS" | wc -w)
+GUEST_CLIENTS=${GUEST_COUNT:-0}
 UPDATED=$(date '+%Y-%m-%d %H:%M:%S')
 EOF
 }
@@ -1115,6 +1143,8 @@ LAST_HOMELAB_IND_TS=$((INIT_TS - 100))
 LAST_AP_IND_TS=$((INIT_TS - 125))
 LAST_CCTV_IND_TS=$((INIT_TS - 150))
 LAST_DDNS_IND_TS=$((INIT_TS - 175))
+LAST_GUEST_IND_TS=$((INIT_TS - 47))
+GUEST_COUNT="$(get_guest_clients_count 2>/dev/null || echo 0)"
 
 while true; do
     TICK=$((TICK + 1))
@@ -1194,6 +1224,7 @@ while true; do
     POPUP=""
     if [ $((TICK % 4)) -eq 0 ]; then
         discover_auto_targets 0
+        GUEST_COUNT="$(get_guest_clients_count)"
         CUR_MACS="$(get_active_macs)"
         NEW_KNOWN="$CUR_MACS"
         NEW_MISSING=""
@@ -1417,6 +1448,10 @@ while true; do
             elif [ "$DDNS_ENABLED" -eq 1 ] && [ $((NOW_TS - LAST_DDNS_IND_TS)) -ge "$DDNS_INTERVAL" ]; then
                 LAST_DDNS_IND_TS="$NOW_TS"
                 [ "$DDNS_STATE" -eq 1 ] && play_anim ddns_ok || play_anim ddns_fail
+                RAN_ANIM=1
+            elif [ "${GUEST_COUNT:-0}" -gt 0 ] && [ $((NOW_TS - LAST_GUEST_IND_TS)) -ge "$GUEST_CHECK_INTERVAL" ]; then
+                LAST_GUEST_IND_TS="$NOW_TS"
+                play_anim guest_active
                 RAN_ANIM=1
             fi
         fi

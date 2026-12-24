@@ -60,7 +60,7 @@ case "$1" in
             echo "Anims: boot safe_ok heat_warn ram_warn crit_both sys_warn wifi_radio_down"
             echo "       link_1000to10 link_1000to100 link_100to10 ap_backhaul_up ap_backhaul_down"
             echo "       usb_disk_ok usb_disk_alert vpn_up vpn_down latency_warn ddns_ok ddns_fail ntp_warn"
-            echo "       newdev leftdev adguard_up adguard_down homelab_up homelab_down cctv_up cctv_down"
+            echo "       newdev leftdev adguard_up adguard_down homelab_up homelab_down cctv_up cctv_down guest_active"
             exit 1
         }
         pause_daemon
@@ -70,7 +70,7 @@ case "$1" in
     demo)
         echo "Starting Full Futuristic Cyber-Aura & Safety LED Showcase..."
         pause_daemon
-        for a in boot safe_ok heat_warn ram_warn crit_both sys_warn wifi_radio_down link_1000to10 link_1000to100 link_100to10 vpn_up vpn_down adguard_up adguard_down usb_disk_ok usb_disk_alert homelab_up homelab_down ap_backhaul_up ap_backhaul_down cctv_up cctv_down ddns_ok ddns_fail latency_warn ntp_warn newdev leftdev; do
+        for a in boot safe_ok heat_warn ram_warn crit_both sys_warn wifi_radio_down link_1000to10 link_1000to100 link_100to10 vpn_up vpn_down adguard_up adguard_down usb_disk_ok usb_disk_alert homelab_up homelab_down ap_backhaul_up ap_backhaul_down cctv_up cctv_down ddns_ok ddns_fail latency_warn ntp_warn newdev leftdev guest_active; do
             echo "  -> $a"
             /usr/bin/led_monitor.sh --anim "$a"
             sleep 1

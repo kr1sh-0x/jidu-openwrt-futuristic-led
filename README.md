@@ -30,7 +30,7 @@ Works on **all JIDU OpenWrt routers** (`6101`, `6201`, `6401`, `6601`, `6701`, `
 - **Route & Traffic Awareness:** Shows different colors for Ethernet/PPPoE WAN, Heavy Download/Upload/Duplex (`>= 500 KB/s`), USB Tethering (`usb0`), Mobile Wi-Fi Hotspot (`wwan`), PPPoE down, No Internet, and Unplugged WAN.
 - **Device Health & Safety Guard (`3s` Alert / `30s` Safe Pulse):** Watches CPU & Wi-Fi temperatures, RAM usage, CPU load, and flash storage.
 - **Smart Ethernet Cable Speed Check (`ethtool`):** Checks what max speed each plugged-in device actually supports so normal `100 Mbps` devices never cause false alarms, while warning immediately if a `1000 Mbps` device drops to `100M`/`10M` or a `100M` device drops to `10M`.
-- **Auto-Activated Add-On Timers (Silent Until Set Up):** Checks **VPN** (`2.5 min`), **AdGuard Home** (`3 min`), **USB Drive** (`3.5 min`), **Homelab** (`4 min`), **AP Backhaul** (`4.5 min`), **CCTV** (`5 min`), **DDNS** (`6 min`), plus **Wi-Fi radio** (`9s`), **high ping/packet loss** (`29s`), and **clock sync** (`43s`).
+- **Auto-Activated Add-On Timers (Silent Until Set Up):** Checks **VPN** (`2.5 min`), **AdGuard Home** (`3 min`), **USB Drive** (`3.5 min`), **Homelab** (`4 min`), **AP Backhaul** (`4.5 min`), **CCTV** (`5 min`), **DDNS** (`6 min`), **Guest Wi-Fi Client** (`1s` **Solid Purple** every `61s` when a guest is connected), plus **Wi-Fi radio** (`9s`), **high ping/packet loss** (`29s`), and **clock sync** (`43s`).
 - **No Overlapping Animations:** Uses a 4-second spacing queue so two LED notifications never clash at the same second.
 - **Auto Night Off (`11 PM – 5 AM`):** Keeps all LEDs off overnight after your router syncs real internet time (with an optional tiny emergency blip only if overheating or RAM overload happens).
 - **Safe for Router Hardware & Flash:** Uses only RAM (`/tmp`), `~1.6 MB` memory, `~0–1%` CPU (`97%` idle), and zero continuous flash writes.
@@ -188,6 +188,7 @@ If you don't want to install Python on your PC:
 | **AP Backhaul** (Dumb AP gateway link) | **Green → Blue → White → Green** | **Every `4.5 min`** | **Red ↔ Blue ↔ Amber** | **Every `17s`** + instant |
 | **CCTV / NVR** (NVR/camera DHCP or MAC) | **White ↔ Cyan** | **Every `5 min`** | **Red ↔ Purple** | **Every `5 min`** + instant |
 | **DDNS** (`/etc/config/ddns` enabled) | **Cyan → Green → White → Cyan** | **Every `6 min`** | **Cyan ↔ Amber ↔ Red** | **Every `37s`** + instant |
+| **Guest Wi-Fi Client** (`Guest*` SSID active, `guest_active`) | **Solid Purple (`1 full sec`)** | **Every `61s`** *(non-conflicting prime)* | — *(silent when 0 guests)* | — |
 
 ### 5. Instant Network Events
 - **Boot / Service Wakeup (`boot`):** **Blue → Cyan → White → Purple → Green**
@@ -200,7 +201,7 @@ If you don't want to install Python on your PC:
 
 ```sh
 led_ctl status                  # View live WAN/traffic/temp/RAM/port speeds & active services
-led_ctl demo                    # Showcase all 26 animations live
+led_ctl demo                    # Showcase all 27 animations live
 led_ctl test safe_ok            # Test any individual animation
 led_ctl stealth on|off|auto     # Override or restore automatic 23:00-05:00 Night Stealth
 ```
